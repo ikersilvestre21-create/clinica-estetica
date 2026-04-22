@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMIÈRE · Clínica Estética Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory: #faf8f4;
+      --warm-white: #f5f1eb;
+      --blush: #e8d5c8;
+      --rose: #c9967a;
+      --rose-dark: #a8705a;
+      --espresso: #2c1f18;
+      --mid: #8a7060;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--espresso);
+      font-family: var(--font-ui);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.6rem 5vw;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,150,122,0.15);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+    .nav-logo span { color: var(--rose); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta {
+      background: var(--espresso) !important;
+      color: var(--ivory) !important;
+      padding: .6rem 1.4rem;
+    }
+    .nav-cta:hover { background: var(--rose) !important; color: var(--ivory) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8vw 4vw 8vw 8vw;
+      position: relative; z-index: 2;
+    }
+    .hero-pretitle {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 2rem;
+      animation: fadeUp .9s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 6vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      animation: fadeUp .9s .1s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--mid);
+      max-width: 380px;
+      margin-bottom: 3rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center;
+      animation: fadeUp .9s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      transition: background .25s, transform .2s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-1px); }
+    .btn-ghost {
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      border-bottom: 1px solid var(--blush);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .btn-ghost:hover { color: var(--rose); border-color: var(--rose); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #f0e6dd 0%, #e8d5c8 40%, #d4b8a8 100%);
+      z-index: 0;
+    }
+    .hero-ornament {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-ornament svg { width: 70%; height: 70%; opacity: 0.6; }
+    .hero-tag {
+      position: absolute; bottom: 3rem; left: -1.5rem; z-index: 3;
+      background: var(--ivory);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 20px 60px rgba(44,31,24,0.12);
+      animation: fadeUp .9s .5s ease both;
+    }
+    .tag-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .tag-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: .3rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee {
+      background: var(--espresso);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; gap: 4rem;
+      animation: scroll-l 22s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(250,248,244,0.5);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item::before { content: '—'; color: var(--rose); }
+
+    /* ── TRATAMIENTOS ── */
+    .tratamientos {
+      padding: 9rem 8vw;
+    }
+    .sec-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.2rem;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 5rem;
+    }
+    .sec-title em { font-style: italic; color: var(--rose); }
+    .t-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--blush);
+    }
+    .t-card {
+      background: var(--ivory);
+      padding: 3rem 2.5rem;
+      transition: background .3s;
+    }
+    .t-card:hover { background: var(--warm-white); }
+    .t-num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+      margin-bottom: 1.8rem;
+    }
+    .t-icon { font-size: 1.8rem; margin-bottom: 1.5rem; display: block; }
+    .t-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: .8rem;
+      line-height: 1.2;
+    }
+    .t-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--mid);
+    }
+    .t-desde {
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--rose);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RITUAL / PROCESO ── */
+    .ritual {
+      background: var(--espresso);
+      color: var(--ivory);
+      padding: 9rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: center;
+    }
+    .ritual-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.2rem;
+    }
+    .ritual-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+    .ritual-title em { font-style: italic; color: var(--rose); }
+    .ritual-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(250,248,244,0.6);
+    }
+    .ritual-steps { display: flex; flex-direction: column; gap: 0; }
+    .r-step {
+      display: flex; gap: 2rem; align-items: flex-start;
+      padding: 2.2rem 0;
+      border-bottom: 1px solid rgba(250,248,244,0.08);
+    }
+    .r-step:first-child { border-top: 1px solid rgba(250,248,244,0.08); }
+    .r-n {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(201,150,122,0.3);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 2.5rem;
+    }
+    .r-content {}
+    .r-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: .5rem;
+    }
+    .r-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(250,248,244,0.5);
+    }
+
+    /* ── TESTIMONIOS ── */
+    .testimonios {
+      padding: 9rem 8vw;
+      background: var(--warm-white);
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .test-card {
+      background: var(--ivory);
+      padding: 2.5rem;
+      border-top: 2px solid var(--rose);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .test-card:hover { box-shadow: 0 20px 50px rgba(44,31,24,0.08); transform: translateY(-3px); }
+    .test-stars { color: var(--rose); font-size: 0.8rem; letter-spacing: .1rem; margin-bottom: 1.2rem; }
+    .test-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--espresso);
+      margin-bottom: 2rem;
+    }
+    .test-author { display: flex; align-items: center; gap: 1rem; }
+    .test-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--ivory);
+      flex-shrink: 0;
+    }
+    .test-name { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--espresso); }
+    .test-meta { font-size: 0.72rem; color: var(--mid); margin-top: .2rem; }
+
+    /* ── CTA CONTACTO ── */
+    .contacto {
+      padding: 9rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: start;
+      border-top: 1px solid var(--blush);
+    }
+    .contacto-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .contacto-title em { font-style: italic; color: var(--rose); }
+    .contacto-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+    }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .info-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--rose);
+      margin-top: .4rem; flex-shrink: 0;
+    }
+    .info-text { font-size: 0.85rem; font-weight: 300; color: var(--mid); line-height: 1.6; }
+    .info-text strong { color: var(--espresso); font-weight: 500; }
+
+    .form-wrap { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: .4rem; }
+    .flabel {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .finput, .fselect, .ftextarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--blush);
+      color: var(--espresso);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: .7rem 0;
+      outline: none;
+      transition: border-color .2s;
+      appearance: none;
+    }
+    .finput::placeholder, .ftextarea::placeholder { color: rgba(138,112,96,0.4); }
+    .finput:focus, .fselect:focus, .ftextarea:focus { border-color: var(--rose); }
+    .ftextarea { resize: none; height: 80px; }
+    .fsubmit {
+      background: var(--espresso);
+      color: var(--ivory);
+      border: none; cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.5rem;
+      align-self: flex-start;
+      transition: background .2s, transform .15s;
+      margin-top: .5rem;
+    }
+    .fsubmit:hover { background: var(--rose); transform: translateY(-1px); }
+    .fnote { font-size: 0.72rem; color: rgba(138,112,96,0.5); margin-top: .3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      color: rgba(250,248,244,0.4);
+      padding: 3rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(250,248,244,0.7);
+    }
+    .footer-logo span { color: var(--rose); }
+    .footer-mid { font-size: 0.72rem; font-weight: 300; line-height: 1.8; text-align: center; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,248,244,0.3); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--rose); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(44,31,24,0.7);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--ivory);
+      padding: 4rem;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(16px);
+      transition: transform .3s;
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0); }
+    .modal-ic { font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .modal-t {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: var(--espresso);
+    }
+    .modal-t em { font-style: italic; color: var(--rose); }
+    .modal-p { font-size: 0.88rem; font-weight: 300; line-height: 1.8; color: var(--mid); margin-bottom: 2rem; }
+    .modal-btn {
+      background: var(--espresso); color: var(--ivory);
+      border: none; cursor: pointer;
+      font-family: var(--font-ui); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: .9rem 2rem; transition: background .2s;
+    }
+    .modal-btn:hover { background: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scroll-l {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vw; }
+      .t-grid { grid-template-columns: 1fr; }
+      .ritual { grid-template-columns: 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+      .contacto { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Lumi<span>è</span>re</div>
+  <ul class="nav-links">
+    <li><a href="#tratamientos">Tratamientos</a></li>
+    <li><a href="#ritual">Nuestro ritual</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto" class="nav-cta">Reservar cita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-pretitle">Clínica Estética · Barcelona</p>
+    <h1 class="hero-title">
+      La belleza<br>que siempre<br><em>mereciste</em>
+    </h1>
+    <p class="hero-desc">
+      Tratamientos de estética avanzada con tecnología de última generación. Resultados visibles, experiencia inolvidable en el corazón de Barcelona.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Reservar cita gratuita</a>
+      <a href="#tratamientos" class="btn-ghost">Ver tratamientos</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ornament">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="150" stroke="rgba(201,150,122,0.2)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="110" stroke="rgba(201,150,122,0.15)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="70" stroke="rgba(201,150,122,0.25)" stroke-width="0.5"/>
+        <!-- Lotus / flower ornament -->
+        <path d="M200 120 C220 140 240 160 200 200 C160 160 180 140 200 120Z" fill="rgba(201,150,122,0.12)" stroke="rgba(201,150,122,0.3)" stroke-width="0.8"/>
+        <path d="M280 200 C260 220 240 240 200 200 C240 160 260 180 280 200Z" fill="rgba(201,150,122,0.12)" stroke="rgba(201,150,122,0.3)" stroke-width="0.8"/>
+        <path d="M200 280 C180 260 160 240 200 200 C240 240 220 260 200 280Z" fill="rgba(201,150,122,0.12)" stroke="rgba(201,150,122,0.3)" stroke-width="0.8"/>
+        <path d="M120 200 C140 180 160 160 200 200 C160 240 140 220 120 200Z" fill="rgba(201,150,122,0.12)" stroke="rgba(201,150,122,0.3)" stroke-width="0.8"/>
+        <!-- Diagonals -->
+        <path d="M247 153 C253 183 240 220 200 200 C193 170 213 147 247 153Z" fill="rgba(201,150,122,0.08)" stroke="rgba(201,150,122,0.2)" stroke-width="0.5"/>
+        <path d="M247 247 C217 253 180 240 200 200 C230 193 253 213 247 247Z" fill="rgba(201,150,122,0.08)" stroke="rgba(201,150,122,0.2)" stroke-width="0.5"/>
+        <path d="M153 247 C147 217 160 180 200 200 C207 230 187 253 153 247Z" fill="rgba(201,150,122,0.08)" stroke="rgba(201,150,122,0.2)" stroke-width="0.5"/>
+        <path d="M153 153 C183 147 220 160 200 200 C170 207 147 187 153 153Z" fill="rgba(201,150,122,0.08)" stroke="rgba(201,150,122,0.2)" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="12" fill="rgba(201,150,122,0.4)"/>
+        <circle cx="200" cy="200" r="5" fill="rgba(201,150,122,0.8)"/>
+      </svg>
+    </div>
+    <div class="hero-tag">
+      <div class="tag-num">500+</div>
+      <div class="tag-label">Clientas satisfechas</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span class="marquee-item">Facial Signature</span>
+    <span class="marquee-item">Hifu & Radiofrecuencia</span>
+    <span class="marquee-item">Mesoterapia</span>
+    <span class="marquee-item">Depilación Láser</span>
+    <span class="marquee-item">Peeling Químico</span>
+    <span class="marquee-item">Microblading</span>
+    <span class="marquee-item">Tratamiento Corporal</span>
+    <span class="marquee-item">Facial Signature</span>
+    <span class="marquee-item">Hifu & Radiofrecuencia</span>
+    <span class="marquee-item">Mesoterapia</span>
+    <span class="marquee-item">Depilación Láser</span>
+    <span class="marquee-item">Peeling Químico</span>
+    <span class="marquee-item">Microblading</span>
+    <span class="marquee-item">Tratamiento Corporal</span>
+  </div>
+</div>
+
+<!-- TRATAMIENTOS -->
+<section class="tratamientos" id="tratamientos">
+  <p class="sec-eyebrow">Nuestros tratamientos</p>
+  <h2 class="sec-title">Cada <em>ritual</em><br>diseñado para ti</h2>
+  <div class="t-grid">
+    <div class="t-card">
+      <p class="t-num">01</p>
+      <span class="t-icon">✨</span>
+      <h3 class="t-name">Facial Signature Lumière</h3>
+      <p class="t-desc">Nuestro tratamiento estrella. Diagnóstico cutáneo personalizado, limpieza profunda, sérum activos y masaje lifting. Luminosidad inmediata.</p>
+      <p class="t-desde">Desde 85€</p>
+    </div>
+    <div class="t-card">
+      <p class="t-num">02</p>
+      <span class="t-icon">🔬</span>
+      <h3 class="t-name">HIFU & Radiofrecuencia</h3>
+      <p class="t-desc">Tecnología de ultrasonido focalizado para tensar y reafirmar sin cirugía. Resultados visibles desde la primera sesión, progresivos hasta 6 meses.</p>
+      <p class="t-desde">Desde 180€</p>
+    </div>
+    <div class="t-card">
+      <p class="t-num">03</p>
+      <span class="t-icon">💉</span>
+      <h3 class="t-name">Mesoterapia Facial</h3>
+      <p class="t-desc">Microinyecciones de vitaminas, ácido hialurónico y antioxidantes directamente en la piel. Hidratación profunda, antiaging de última generación.</p>
+      <p class="t-desde">Desde 120€</p>
+    </div>
+    <div class="t-card">
+      <p class="t-num">04</p>
+      <span class="t-icon">⚡</span>
+      <h3 class="t-name">Depilación Láser Diodo</h3>
+      <p class="t-desc">Eliminación permanente del vello con el láser más avanzado del mercado. Apto para todos los fototipos de piel, máxima eficacia y mínima molestia.</p>
+      <p class="t-desde">Desde 40€/zona</p>
+    </div>
+    <div class="t-card">
+      <p class="t-num">05</p>
+      <span class="t-icon">🌸</span>
+      <h3 class="t-name">Peeling Químico</h3>
+      <p class="t-desc">Renovación celular profunda para manchas, acné, cicatrices y envejecimiento. Formulaciones personalizadas según tu tipo de piel y objetivo.</p>
+      <p class="t-desde">Desde 95€</p>
+    </div>
+    <div class="t-card">
+      <p class="t-num">06</p>
+      <span class="t-icon">🧖</span>
+      <h3 class="t-name">Tratamientos Corporales</h3>
+      <p class="t-desc">Desde cavitación ultrasónica hasta drenaje linfático manual. Reafirmación, reducción de celulitis y modelado corporal con resultados reales.</p>
+      <p class="t-desde">Desde 70€</p>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL / PROCESO -->
+<section class="ritual" id="ritual">
+  <div>
+    <p class="ritual-eyebrow">Nuestro método</p>
+    <h2 class="ritual-title">Un ritual<br>pensado en <em>cada detalle</em></h2>
+    <p class="ritual-desc">
+      En Lumière no hacemos tratamientos genéricos. Cada visita comienza con una consulta personalizada y acaba con un plan de cuidado adaptado a ti. Porque tu piel tiene su propia historia.
+    </p>
+  </div>
+  <div class="ritual-steps">
+    <div class="r-step">
+      <div class="r-n">01</div>
+      <div class="r-content">
+        <h3 class="r-title">Diagnóstico personalizado</h3>
+        <p class="r-desc">Análisis profundo de tu piel, historial y objetivos con nuestras especialistas certificadas.</p>
+      </div>
+    </div>
+    <div class="r-step">
+      <div class="r-n">02</div>
+      <div class="r-content">
+        <h3 class="r-title">Protocolo a medida</h3>
+        <p class="r-desc">Diseñamos tu tratamiento específico combinando las tecnologías y activos más adecuados para ti.</p>
+      </div>
+    </div>
+    <div class="r-step">
+      <div class="r-n">03</div>
+      <div class="r-content">
+        <h3 class="r-title">Tratamiento en clínica</h3>
+        <p class="r-desc">Sesión en un entorno exclusivo y relajante. Tiempo de calidad dedicado exclusivamente a ti.</p>
+      </div>
+    </div>
+    <div class="r-step">
+      <div class="r-n">04</div>
+      <div class="r-content">
+        <h3 class="r-title">Seguimiento y mantenimiento</h3>
+        <p class="r-desc">Pauta de cuidado en casa y seguimiento continuado para que los resultados duren en el tiempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <p class="sec-eyebrow">Lo que dicen nuestras clientas</p>
+  <h2 class="sec-title">Resultados que<br><em>hablan por sí solos</em></h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"El facial Lumière es una experiencia única. Me fui con la piel radiante y una sensación de bienestar increíble. Voy cada mes sin falta."</p>
+      <div class="test-author">
+        <div class="test-av">SR</div>
+        <div>
+          <div class="test-name">Sofía Rodríguez</div>
+          <div class="test-meta">Facial Signature · Eixample</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Llevo 6 meses con el tratamiento HIFU y el cambio es espectacular. Mi rostro está más firme y definido. Ojalá hubiera venido antes."</p>
+      <div class="test-author">
+        <div class="test-av">MG</div>
+        <div>
+          <div class="test-name">Marta García</div>
+          <div class="test-meta">HIFU & Radiofrecuencia</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"La depilación láser ha sido la mejor inversión de mi vida. El equipo es profesional, cariñoso y los resultados son permanentes de verdad."</p>
+      <div class="test-author">
+        <div class="test-av">CL</div>
+        <div>
+          <div class="test-name">Carla López</div>
+          <div class="test-meta">Depilación Láser</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div>
+    <h2 class="contacto-title">Tu primera<br>consulta es<br><em>gratuita</em></h2>
+    <p class="contacto-desc">Sin compromiso. Ven a conocernos, te explicamos qué tratamiento se adapta mejor a ti y resolvemos todas tus dudas.</p>
+    <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Dirección:</strong><br>Carrer de Provença 124, Eixample, Barcelona</div></div>
+    <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Teléfono:</strong> +34 932 000 111</div></div>
+    <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Horario:</strong> Lunes–Viernes 9:00–20:00 · Sábados 9:00–15:00</div></div>
+  </div>
+  <form class="form-wrap" id="clinicaForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="flabel">Nombre</label>
+        <input type="text" name="nombre" class="finput" placeholder="Tu nombre" required/>
+      </div>
+      <div class="fg">
+        <label class="flabel">Teléfono</label>
+        <input type="tel" name="telefono" class="finput" placeholder="+34 600 000 000"/>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="flabel">Email</label>
+      <input type="email" name="email" class="finput" placeholder="tu@email.com" required/>
+    </div>
+    <div class="fg">
+      <label class="flabel">Tratamiento de interés</label>
+      <select name="tratamiento" class="fselect finput">
+        <option value="" disabled selected>Selecciona un tratamiento</option>
+        <option>Facial Signature Lumière</option>
+        <option>HIFU & Radiofrecuencia</option>
+        <option>Mesoterapia Facial</option>
+        <option>Depilación Láser</option>
+        <option>Peeling Químico</option>
+        <option>Tratamiento Corporal</option>
+        <option>No sé, quiero asesoría</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="flabel">Mensaje (opcional)</label>
+      <textarea name="mensaje" class="ftextarea finput" placeholder="Cuéntanos tu objetivo o preocupación principal..."></textarea>
+    </div>
+    <input type="text" name="_gotcha" style="display:none"/>
+    <button type="submit" class="fsubmit" id="clinicaBtn">Solicitar consulta gratuita</button>
+    <p class="fnote" id="clinicaNote">Respondemos en menos de 24h. Sin spam.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-logo">Lumi<span>è</span>re</div>
+  <div class="footer-mid">Carrer de Provença 124, Eixample · Barcelona<br>hola@lumiere-clinica.es · +34 932 000 111</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Aviso legal</a>
+    <a href="#">Privacidad</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="clinicaModal" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal-box">
+    <div class="modal-ic">🌸</div>
+    <h3 class="modal-t">¡Cita <em>solicitada!</em></h3>
+    <p class="modal-p">Hemos recibido tu consulta. Nos pondremos en contacto contigo en menos de 24 horas para confirmar tu cita gratuita.<br><br>Te esperamos en Lumière.</p>
+    <button class="modal-btn" onclick="document.getElementById('clinicaModal').classList.remove('active')">Perfecto, gracias</button>
+  </div>
+</div>
+
+<script>
+  const cf = document.getElementById('clinicaForm');
+  const cb = document.getElementById('clinicaBtn');
+  const cn = document.getElementById('clinicaNote');
+  cf.addEventListener('submit', async e => {
+    e.preventDefault();
+    cb.disabled = true; cb.textContent = 'Enviando...';
+    try {
+      const r = await fetch(cf.action, { method:'POST', body: new FormData(cf), headers:{'Accept':'application/json'} });
+      if (r.ok) { cf.reset(); document.getElementById('clinicaModal').classList.add('active'); }
+      else { cn.textContent = '⚠️ Error al enviar. Inténtalo de nuevo.'; cn.style.color = '#c97a7a'; }
+    } catch { cn.textContent = '⚠️ Sin conexión. Inténtalo de nuevo.'; cn.style.color = '#c97a7a'; }
+    finally { cb.disabled = false; cb.textContent = 'Solicitar consulta gratuita'; }
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(el => { if(el.isIntersecting){ el.target.style.opacity='1'; el.target.style.transform='translateY(0)'; }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.t-card, .r-step, .test-card').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(16px)';
+    el.style.transition='opacity .6s ease, transform .6s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
